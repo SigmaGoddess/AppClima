@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Meteorológica</title>
+    <link rel="stylesheet" href="src/styles/style.css">
+    <link rel="stylesheet" href="src/styles/weather-card.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">🌤️ Weather App</h1>
+            <p class="subtitle">Obtén el clima de cualquier ciudad</p>
+        </header>
+
+        <main class="main">
+            <!-- Barra de búsqueda -->
+            <div class="search-section">
+                <input type="text" id="cityInput" class="search-input"
+                    placeholder="Escribe una ciudad (ej: Madrid, Barcelona)" autocomplete="off">
+                <button id="searchBtn" class="search-btn">Buscar</button>
+            </div>
+
+            <!-- Sugerencias de ciudades -->
+            <div id="suggestions" class="suggestions-list"></div>
+
+            <!-- Indicador de carga -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Cargando información...</p>
+            </div>
+
+            <!-- Mensaje de error -->
+            <div id="error" class="error-message hidden"></div>
+
+            <!-- Tarjeta de clima -->
+            <div id="weatherContainer" class="weather-container hidden">
+                <div class="weather-card">
+                    <div class="weather-header">
+                        <h2 id="cityName" class="city-name"></h2>
+                        <p id="cityCoords" class="city-coords"></p>
+                    </div>
+
+                    <div class="weather-main">
+                        <div class="temperature-section">
+                            <span id="temperature" class="temperature"></span>
+                            <span class="unit">°C</span>
+                        </div>
+                        <div class="weather-icon" id="weatherIcon">🌤️</div>
+                    </div>
+
+                    <div class="weather-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Descripción</span>
+                            <span id="description" class="detail-value"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Sensación Térmica</span>
+                            <span id="feelsLike" class="detail-value"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Humedad</span>
+                            <span id="humidity" class="detail-value"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Velocidad del Viento</span>
+                            <span id="windSpeed" class="detail-value"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Presión</span>
+                            <span id="pressure" class="detail-value"></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Índice UV</span>
+                            <span id="uvIndex" class="detail-value"></span>
+                        </div>
+                    </div>
+
+                    <div class="forecast-section">
+                        <h3 class="forecast-title">Pronóstico de 7 días</h3>
+                        <div id="forecastContainer" class="forecast-grid"></div>
+                    </div>
+
+                    <div class="weather-footer">
+                        <p id="lastUpdate" class="last-update"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Estado inicial sin búsqueda -->
+            <div id="emptyState" class="empty-state">
+                <p>👇 Comienza a buscar una ciudad para ver el clima</p>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Datos proporcionados por <a href="https://open-meteo.com" target="_blank">Open-Meteo API</a></p>
+        </footer>
+    </div>
+
+    <script src="src/services/openMeteoService.js"></script>
+    <script src="src/utils/formatters.js"></script>
+    <script src="src/app.js"></script>
+</body>
+
+</html>
